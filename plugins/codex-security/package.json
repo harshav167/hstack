@@ -1,6 +1,6 @@
 {
   "name": "codex-security",
-  "version": "0.1.11",
+  "version": "0.1.22",
   "description": "OpenAI Codex Security workflows ported to OMP (scans, diff review, triage, threat modeling).",
   "type": "module",
   "license": "Proprietary",

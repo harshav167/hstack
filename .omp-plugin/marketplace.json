@@ -13,7 +13,7 @@
     {
       "name": "pstack",
       "description": "OMP-native pstack: deep agent workflows, poteto-mode, arena/swarm/interrogate. Setup writes ~/.omp/agent/pstack.yaml.",
-      "version": "0.14.0",
+      "version": "0.14.8",
       "source": "./pstack",
       "category": "development",
       "homepage": "https://github.com/cursor/plugins/tree/main/pstack",
@@ -72,7 +72,7 @@
     {
       "name": "codex-security",
       "description": "OpenAI Codex Security workflows ported to OMP (scans, diff review, triage, threat modeling).",
-      "version": "0.1.11",
+      "version": "0.1.22",
       "source": "./codex-security",
       "category": "security",
       "homepage": "https://developers.openai.com/codex/security",
