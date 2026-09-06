@@ -17,38 +17,46 @@ or **Dashboard → Plugins → Add Marketplace → Import from Repo** → `https
 
 Layout: `.cursor-plugin/marketplace.json` + `.cursor-plugin/plugin.json` (source `.`).
 
-## OMP install (important)
-
-OMP still discovers **marketplace** plugin skills via the `claude-plugins` provider.
-If you disable `claude-plugins` (to avoid importing `~/.claude` junk), marketplace
-skills will not load even when `omp plugin list` shows them installed.
-
-**Working path today:** build packages into `plugins/`, then **native-link** them
-so they load through `omp-plugins` (OMP Extension Packages), with Claude providers off.
+## OMP install (new host)
 
 ```bash
-# rebuild OMP packages from upstream sources
+omp plugin marketplace add harshav167/hstack
+omp plugin install pstack@hstack
+omp plugin install thermos@hstack
+omp plugin install cursed-plugins@hstack
+omp plugin install codex-security@hstack
+```
+
+In the TUI, `/marketplace add harshav167/hstack` then `/marketplace` to browse.
+Add `--scope project` to install into one repo only.
+
+After installing into a running session run `/reload-plugins` (skills/commands),
+or just start a new session — tools/hooks/extensions need a restart.
+
+Updates:
+
+```bash
+omp plugin marketplace update hstack   # refresh catalog
+omp plugin upgrade pstack@hstack       # or bare: omp plugin upgrade
+```
+
+Notes:
+
+- Marketplace installs load skills/commands/agents from the cached plugin tree by
+  default on current omp. Skills surface in the skills system (`/skill:<name>`,
+  `skill://<name>`), not under "OMP Extension Packages".
+- If `disabledProviders` in `~/.omp/agent/config.yml` lists `claude-plugins`,
+  marketplace skills stay disabled — remove it there (keep `claude` disabled to
+  block `~/.claude` imports).
+- Old omp builds gated this differently; if skills never appear, `omp --version`
+  and upgrade first.
+
+Local development (rebuild from upstream sources, then link):
+
+```bash
 bun scripts/build-omp-marketplace.mjs --clean
-
-# native link (skills load with claude-plugins disabled)
-omp plugin install -l ./plugins/pstack
-omp plugin install -l ./plugins/thermos
-omp plugin install -l ./plugins/cursed-plugins
-omp plugin install -l ./plugins/codex-security
-
-# reload / new session
+omp plugin install -l ./plugins/pstack   # etc.
 ```
-
-Marketplace catalog still exists for discovery/publish:
-
-```bash
-omp plugin marketplace add harshav167/hstack   # or local path
-omp plugin discover hstack
-# install name@hstack only works for skills if claude-plugins is enabled
-```
-
-Keep `disabledProviders: [claude, claude-plugins, ...]` if you do not want Claude
-registry imports. Prefer `-l` links until OMP splits marketplace discovery from Claude.
 
 ### Catalog (OMP)
 
