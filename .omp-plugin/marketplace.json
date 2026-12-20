@@ -1,0 +1,13 @@
+{
+  "name": "hstack",
+  "owner": { "name": "harsha" },
+  "metadata": { "description": "Engineering plugins and skills for the team." },
+  "plugins": [
+    {
+      "name": "pstack",
+      "version": "0.1.0",
+      "source": "./plugins/pstack",
+      "description": "Curated engineering principles and workflows for Oh My Pi."
+    }
+  ]
+}
