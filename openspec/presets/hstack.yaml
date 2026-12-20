@@ -1,0 +1,31 @@
+schema: hstack
+
+context: |
+  When planning or revising a change, judge readiness against the user's original
+  goal and subsequent decisions. Could a competent team complete every task and
+  pass every written check yet still deliver the wrong outcome? Investigate and
+  close credible gaps before claiming readiness, without waiting to be challenged.
+  Treat "100% ready" as a question about avoidable planning failures. Answer
+  directly with the evidence, any material blockers and what only execution can prove.
+  Match depth to risk. Stop when further investigation is unlikely to change
+  scope, design, execution or acceptance. Leave routine choices to implementers.
+
+rules:
+  proposal:
+    - Ground the intended outcome in the actual user journey or downstream use. Preserve agreed exclusions and behavior that must survive.
+    - Check consequential assumptions against current sources. Link relevant decisions and related changes so a fresh owner can recover the agreement without chat history.
+  specs:
+    - Choose representative scenarios that distinguish the intended result from a plausible shortcut. Include failure or recovery behavior where it matters.
+    - Preserve agreed quality criteria and how to observe them. Keep subjective judgments explicit and never invent numerical targets.
+  design:
+    - Trace affected entry points, consumers and shared state. Resolve ownership and handoffs where components or changes meet.
+    - Preserve settled decisions, rationale and consequential rejected alternatives. Separate delegated choices from experiments and unresolved decisions.
+  tasks:
+    - Make each task executable from the plan and linked sources. Identify the relevant prerequisite, expected result and evidence of completion.
+    - Where work spans changes, specify what each consumer must receive and how to prove the integrated outcome through the real entry point.
+
+operations:
+  apply:
+    guidance:
+      - Preserve the agreed outcome and constraints across handoffs. If new evidence conflicts with a settled decision, explain the conflict before changing course.
+      - Check the integrated result against the original goal. Report missing or unverified behavior even when all tasks are checked.
